@@ -1,0 +1,20 @@
+# Two offices joined by a WireGuard site-to-site tunnel; each edge router runs an nftables firewall.
+vpn_subnet: 10.99.0.0/24
+listen_port: 51820
+sites:
+  - name: warehouse
+    public_ip: 203.0.113.10
+    vpn_ip: 10.99.0.1
+    lan: 192.168.10.0/24
+    wan_if: eth0
+    lan_if: eth1
+    port_forwards:
+      - { proto: tcp, port: 8443, to: 192.168.10.20 }   # inventory web app
+  - name: office
+    public_ip: 198.51.100.20
+    vpn_ip: 10.99.0.2
+    lan: 192.168.20.0/24
+    wan_if: eth0
+    lan_if: eth1
+    port_forwards: []
+admin_ssh_from: [192.168.20.0/24]
